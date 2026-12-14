@@ -1,5 +1,11 @@
-﻿int playerHealth = 20;
+﻿using System.Threading.Channels;
+
+int playerHealth = 20;
 int CPUHealth = 20;
+int CPUdef = 0;
+int playerDef = 0;
+int playerAtk = 0;
+int CPUAtk = 0;
 Random roll = new Random();
 bool playAgian = true;
 
@@ -13,15 +19,39 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
     int dieRoll = roll.Next(1, 7);
     int CPUdieRoll = roll.Next(1, 7);
 
+    if (dieRoll == 1)
+    {
+        playerDef =+ 1;
+        Console.WriteLine("you grow fatter, +1 DEF");
+    }
+
+    if (CPUdieRoll == 1)
+    {
+        CPUdef = +1;
+        Console.WriteLine("The enemy grows fatter, +1 CPU DEF");
+    }
+
+    if (dieRoll == 6)
+    {
+        playerAtk = +1;
+        Console.WriteLine("You grow stronger, +1 attack");
+    }
+
+    if (CPUdieRoll == 6)
+    {
+        CPUAtk = +1;
+        Console.WriteLine("The enemy grows stronger, +1 CPU attack");
+    }
+
     Console.WriteLine("The enemy took " + dieRoll + " damage.");
 
-    CPUHealth -= dieRoll;
+    CPUHealth -= playerAtk+(dieRoll - CPUdef);
 
     Console.ReadKey();
 
     Console.WriteLine("You took " + CPUdieRoll + " damage.");
 
-    playerHealth -= CPUdieRoll;
+    playerHealth -= (CPUAtk+(CPUdieRoll - playerDef));
 
     Console.WriteLine("Your health is now " + playerHealth);
 
@@ -41,10 +71,10 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
             playerHealth = 20;
             CPUHealth = 20;
         }
-        else
+        else if (Console.ReadKey().KeyChar == 'n')
         {
             playAgian = false;
-
+            break;
         }
     }
 
@@ -60,10 +90,10 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
             playerHealth = 20;
             CPUHealth = 20;
         }
-        else
+        else if (Console.ReadKey().KeyChar == 'n')
         {
             playAgian = false;
-
+            break;
         }
     }
 
