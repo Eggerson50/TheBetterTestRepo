@@ -1,5 +1,9 @@
-﻿int playerHealth = 20;
+﻿using System.Threading.Channels;
+
+int playerHealth = 20;
 int CPUHealth = 20;
+int CPUdef = 0;
+int playerDef = 0;
 Random roll = new Random();
 bool playAgian = true;
 
@@ -13,15 +17,25 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
     int dieRoll = roll.Next(1, 7);
     int CPUdieRoll = roll.Next(1, 7);
 
+    if (dieRoll == 1)
+    {
+        playerDef =+ 1;
+    }
+
+    if (CPUdieRoll == 1)
+    {
+        CPUdef = +1;
+    }
+
     Console.WriteLine("The enemy took " + dieRoll + " damage.");
 
-    CPUHealth -= dieRoll;
+    CPUHealth -= dieRoll - CPUdef;
 
     Console.ReadKey();
 
     Console.WriteLine("You took " + CPUdieRoll + " damage.");
 
-    playerHealth -= CPUdieRoll;
+    playerHealth -= (CPUdieRoll - playerDef);
 
     Console.WriteLine("Your health is now " + playerHealth);
 
@@ -41,10 +55,10 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
             playerHealth = 20;
             CPUHealth = 20;
         }
-        else
+        else if (Console.ReadKey().KeyChar == 'n')
         {
             playAgian = false;
-
+            break;
         }
     }
 
@@ -60,10 +74,10 @@ for (int i = playerHealth; i > 0 && playAgian == true && CPUHealth > 0 && player
             playerHealth = 20;
             CPUHealth = 20;
         }
-        else
+        else if (Console.ReadKey().KeyChar == 'n')
         {
             playAgian = false;
-
+            break;
         }
     }
 
