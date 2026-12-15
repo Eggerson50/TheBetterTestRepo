@@ -105,88 +105,107 @@ for (int i = 1; i > 0 && playAgian == true && CPUHealth > 0 && playerHealth > 0;
 
     //need to do validation
 
-    if (CPUHealth <= 0)
+    for (int j = 1; j > 0 && CPUHealth <= 0 || playerHealth <= 0;)
     {
-        Console.WriteLine("You Win");
+        if (CPUHealth <= 0)
+        {
+            Console.WriteLine("You Win");
 
-        Console.WriteLine("would you like to play again? y/n");
+            Console.WriteLine("would you like to play again? y/n");
 
-        if (Console.ReadKey().KeyChar == 'y')
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (Console.ReadKey().KeyChar == 'n')
-        {
-            playAgian = false;
-            break;
-        }
-        else if (Console.ReadKey().KeyChar == 'Y')
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (Console.ReadKey().KeyChar == 'N')
-        {
-            playAgian = false;
-            break;
-        }
-        else if (String.Equals(Console.ReadLine(), "yes"))
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (String.Equals(Console.ReadLine(), "no"))
-        {
-            playAgian = false;
-            break;
-        }
+            string ifkeyinput = Console.ReadLine();
 
-    }
+            if (ifkeyinput == "y")
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (ifkeyinput == "n")
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
+            else if (ifkeyinput == "Y")
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (ifkeyinput == "N")     
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
+            else if (String.Equals(ifkeyinput, "yes"))
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (String.Equals(ifkeyinput, "no"))
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
 
-    if (playerHealth <= 0)
-    {
-        Console.WriteLine("you lose");
-
-        Console.WriteLine("would you like to play again? y/n");
-
-        if (Console.ReadKey().KeyChar == 'y')
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (Console.ReadKey().KeyChar == 'n')
-        {
-            playAgian = false;
-            break;
-        }
-        else if (Console.ReadKey().KeyChar == 'Y')
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (Console.ReadKey().KeyChar == 'N')
-        {
-            playAgian = false;
-            break;
-        }
-        else if (String.Equals(Console.ReadLine(), "yes"))
-        {
-            playAgian = true;
-            playerHealth = 20;
-            CPUHealth = 20;
-        }
-        else if (String.Equals(Console.ReadLine(), "no"))
-        {
-            playAgian = false;
-            break;
         }
 
+        if (playerHealth <= 0)
+        {
+            Console.WriteLine("you lose");
+
+            Console.WriteLine("would you like to play again? y/n");
+
+            string ifkeyinput = Console.ReadLine();
+
+            if (ifkeyinput == "y")
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (ifkeyinput == "n")
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
+            else if (ifkeyinput == "Y")
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (ifkeyinput == "N")
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
+            else if (String.Equals(ifkeyinput, "yes"))
+            {
+                playAgian = true;
+                playerHealth = 20;
+                CPUHealth = 20;
+                j = 0;
+            }
+            else if (String.Equals(ifkeyinput, "no"))
+            {
+                playAgian = false;
+                Environment.Exit(0);
+                j = 0;
+            }
+
+        }
     }
 
 }
