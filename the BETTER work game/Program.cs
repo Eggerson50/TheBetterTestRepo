@@ -22,7 +22,7 @@ string charName = Console.ReadLine();
 
 charName = char.ToUpper(charName[0]) + charName.Substring(1);
 
-Console.WriteLine("ready to play????????");
+Console.WriteLine("ready to play?");
 
 for (int i = 1; i > 0 && playAgian == true && CPUHealth > 0 && playerHealth > 0; )
 {
