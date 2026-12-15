@@ -8,7 +8,7 @@ some of the features include
 5. validation regarding the user's name inputted so they always have a capital letter at the start of their name
 this works by rolling 2 random numbers and having a number taken away from what was rolled. e.g.
 
-```csharp``
+``
 
     Console.WriteLine(charName + " took " + CPUdieRoll + " damage.");
 
